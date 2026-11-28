@@ -433,7 +433,7 @@ public class SplitComponent : IComponent
                 }
             }
 
-            else if (type is ColumnType.SegmentDeltaorSegmentTime or ColumnType.SegmentDelta)
+            else if (type is ColumnType.SegmentDeltaorSegmentTime or ColumnType.SegmentDeltaandSegmentTime or ColumnType.SegmentDelta)
             {
                 TimeSpan? segmentDelta = LiveSplitStateHelper.GetPreviousSegmentDelta(state, splitIndex, comparison, timingMethod);
                 Color? color = LiveSplitStateHelper.GetSplitColor(state, segmentDelta, splitIndex, false, true, comparison, timingMethod)
@@ -450,6 +450,11 @@ public class SplitComponent : IComponent
                 {
                     label.Text = DeltaTimeFormatter.Format(segmentDelta);
                 }
+                else if (type == ColumnType.SegmentDeltaandSegmentTime)
+                {
+                    Color splitTimeColor = Settings.OverrideTimesColor ? Settings.BeforeTimesColor : state.LayoutSettings.TextColor;
+                    label.Text = FormatDeltaAndSplitTime(label, segmentDelta, LiveSplitStateHelper.GetPreviousSegmentTime(state, splitIndex, timingMethod), color.Value, splitTimeColor);
+                }
             }
         }
         else
@@ -460,7 +465,8 @@ public class SplitComponent : IComponent
                 ? Settings.OverrideTimesColor ? Settings.BeforeTimesColor : state.LayoutSettings.TextColor
                 : Settings.OverrideTimesColor ? Settings.AfterTimesColor : state.LayoutSettings.TextColor;
 
-            if (type is ColumnType.SplitTime or ColumnType.SegmentTime or ColumnType.DeltaorSplitTime or ColumnType.DeltaandSplitTime or ColumnType.SegmentDeltaorSegmentTime or ColumnType.CustomVariable)
+            TimeSpan? comparisonSegmentTime = null;
+            if (type is ColumnType.SplitTime or ColumnType.SegmentTime or ColumnType.DeltaorSplitTime or ColumnType.DeltaandSplitTime or ColumnType.SegmentDeltaorSegmentTime or ColumnType.SegmentDeltaandSegmentTime or ColumnType.CustomVariable)
             {
                 label.ForeColor = splitTimeColor;
 
@@ -468,8 +474,9 @@ public class SplitComponent : IComponent
                 {
                     label.Text = TimeFormatter.Format(Split.Comparisons[comparison][timingMethod]);
                 }
-                else if (type is ColumnType.SegmentTime or ColumnType.SegmentDeltaorSegmentTime)
+                else if (type is ColumnType.SegmentTime or ColumnType.SegmentDeltaorSegmentTime or ColumnType.SegmentDeltaandSegmentTime)
                 {
+                    TimeSpan? comparisonSplitTime = Split.Comparisons[comparison][timingMethod];
                     TimeSpan previousTime = TimeSpan.Zero;
                     for (int index = splitIndex - 1; index >= 0; index--)
                     {
@@ -481,7 +488,8 @@ public class SplitComponent : IComponent
                         }
                     }
 
-                    label.Text = TimeFormatter.Format(Split.Comparisons[comparison][timingMethod] - previousTime);
+                    comparisonSegmentTime = comparisonSplitTime - previousTime;
+                    label.Text = TimeFormatter.Format(comparisonSegmentTime);
                 }
                 else if (type is ColumnType.CustomVariable)
                 {
@@ -501,12 +509,16 @@ public class SplitComponent : IComponent
             TimeSpan? bestDelta = LiveSplitStateHelper.CheckLiveDelta(state, splitDelta, comparison, timingMethod);
             if (bestDelta != null
                 && Split == state.CurrentSplit
-                && type is ColumnType.DeltaorSplitTime or ColumnType.DeltaandSplitTime or ColumnType.Delta or ColumnType.SegmentDeltaorSegmentTime or ColumnType.SegmentDelta)
+                && type is ColumnType.DeltaorSplitTime or ColumnType.DeltaandSplitTime or ColumnType.Delta or ColumnType.SegmentDeltaorSegmentTime or ColumnType.SegmentDeltaandSegmentTime or ColumnType.SegmentDelta)
             {
                 Color deltaColor = Settings.OverrideDeltasColor ? Settings.DeltasColor : state.LayoutSettings.TextColor;
                 if (type == ColumnType.DeltaandSplitTime)
                 {
                     label.Text = FormatDeltaAndSplitTime(label, bestDelta, Split.Comparisons[comparison][timingMethod], deltaColor, splitTimeColor);
+                }
+                else if (type == ColumnType.SegmentDeltaandSegmentTime)
+                {
+                    label.Text = FormatDeltaAndSplitTime(label, bestDelta, comparisonSegmentTime, deltaColor, splitTimeColor);
                 }
                 else
                 {

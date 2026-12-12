@@ -124,6 +124,7 @@ public partial class SplitsSettings : UserControl
         CurrentSplitBottomColor = Color.FromArgb(21, 53, 116);
         SplitWidth = 20;
         SplitHeight = 3.6f;
+        trkSize.ValueChanged += trkSize_ValueChanged;
         IconSize = 24f;
         AutomaticAbbreviations = false;
         BeforeNamesColor = Color.FromArgb(255, 255, 255);
@@ -642,6 +643,18 @@ public partial class SplitsSettings : UserControl
         foreach (ColumnSettings column in ColumnsList)
         {
             column.UpdateEnabledButtons();
+        }
+    }
+
+    private void trkSize_ValueChanged(object sender, EventArgs e)
+    {
+        if (Mode == LayoutMode.Horizontal)
+        {
+            lblSplitSize.Text = $"{T("Split Width:")} {trkSize.Value}";
+        }
+        else
+        {
+            lblSplitSize.Text = $"{T("Split Height:")} {trkSize.Value}";
         }
     }
 }

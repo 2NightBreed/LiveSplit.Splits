@@ -689,6 +689,7 @@
             this.trkSize.TabIndex = 13;
             this.trkSize.TickStyle = System.Windows.Forms.TickStyle.None;
             this.trkSize.Value = 80;
+            this.trkSize.ValueChanged += new System.EventHandler(this.trkSize_ValueChanged);
             // 
             // chkSeparatorLastSplit
             // 

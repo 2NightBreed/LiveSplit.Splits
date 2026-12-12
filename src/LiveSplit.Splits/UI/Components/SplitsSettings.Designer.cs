@@ -396,6 +396,7 @@
             this.trkIconSize.TabIndex = 3;
             this.trkIconSize.TickStyle = System.Windows.Forms.TickStyle.None;
             this.trkIconSize.Value = 16;
+            this.trkIconSize.ValueChanged += new System.EventHandler(this.trkIconSize_ValueChanged);
             // 
             // chkIconShadows
             // 

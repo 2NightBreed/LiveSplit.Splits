@@ -48,6 +48,7 @@
             this.lblGrayscaleIcons = new System.Windows.Forms.Label();
             this.chkIsBehindCurrentSplit = new System.Windows.Forms.CheckBox();
             this.chkIsBehindHighlightSplit = new System.Windows.Forms.CheckBox();
+            this.chkAutosizeIcons = new System.Windows.Forms.CheckBox();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
             this.tableLayoutPanel5 = new System.Windows.Forms.TableLayoutPanel();
             this.groupBox5 = new System.Windows.Forms.GroupBox();
@@ -351,6 +352,7 @@
             this.tableLayoutPanel4.Controls.Add(this.lblGrayscaleIcons, 0, 1);
             this.tableLayoutPanel4.Controls.Add(this.chkIsBehindCurrentSplit, 1, 1);
             this.tableLayoutPanel4.Controls.Add(this.chkIsBehindHighlightSplit, 2, 1);
+            this.tableLayoutPanel4.Controls.Add(this.chkAutosizeIcons, 2, 0);
             this.tableLayoutPanel4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel4.Location = new System.Drawing.Point(3, 16);
             this.tableLayoutPanel4.Name = "tableLayoutPanel4";
@@ -442,6 +444,19 @@
             this.chkIsBehindHighlightSplit.TabIndex = 26;
             this.chkIsBehindHighlightSplit.Text = "Highlight Split";
             this.chkIsBehindHighlightSplit.UseVisualStyleBackColor = true;
+            // 
+            // chkAutosizeIcons
+            // 
+            this.chkAutosizeIcons.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkAutosizeIcons.AutoSize = true;
+            this.chkAutosizeIcons.Location = new System.Drawing.Point(295, 6);
+            this.chkAutosizeIcons.Margin = new System.Windows.Forms.Padding(7, 3, 3, 3);
+            this.chkAutosizeIcons.Name = "chkAutosizeIcons";
+            this.chkAutosizeIcons.Size = new System.Drawing.Size(135, 17);
+            this.chkAutosizeIcons.TabIndex = 27;
+            this.chkAutosizeIcons.Text = "Autosize Icons";
+            this.chkAutosizeIcons.UseVisualStyleBackColor = true;
+            this.chkAutosizeIcons.CheckedChanged += new System.EventHandler(this.chkAutosizeIcons_CheckedChanged);
             // 
             // groupBox4
             // 
@@ -1342,5 +1357,6 @@
         private System.Windows.Forms.Label lblGrayscaleIcons;
         private System.Windows.Forms.CheckBox chkIsBehindCurrentSplit;
         private System.Windows.Forms.CheckBox chkIsBehindHighlightSplit;
+        private System.Windows.Forms.CheckBox chkAutosizeIcons;
     }
 }

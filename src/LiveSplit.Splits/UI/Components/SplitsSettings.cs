@@ -54,6 +54,7 @@ public partial class SplitsSettings : UserControl
 
     public bool DisplayIcons { get; set; }
     public bool IconShadows { get; set; }
+    public bool AutosizeIcons { get; set; }
     public bool IsBehindCurrentSplit { get; set; }
     public bool IsBehindHighlightSplit { get; set; }
     public bool ShowThinSeparators { get; set; }
@@ -112,6 +113,7 @@ public partial class SplitsSettings : UserControl
         SplitPreviewCount = 1;
         DisplayIcons = true;
         IconShadows = true;
+        AutosizeIcons = false;
         IsBehindCurrentSplit = false;
         IsBehindHighlightSplit = false;
         ShowThinSeparators = true;
@@ -162,6 +164,7 @@ public partial class SplitsSettings : UserControl
         btnAfterTimesColor.DataBindings.Add("BackColor", this, "AfterTimesColor", false, DataSourceUpdateMode.OnPropertyChanged);
         chkDisplayIcons.DataBindings.Add("Checked", this, "DisplayIcons", false, DataSourceUpdateMode.OnPropertyChanged);
         chkIconShadows.DataBindings.Add("Checked", this, "IconShadows", false, DataSourceUpdateMode.OnPropertyChanged);
+        chkAutosizeIcons.DataBindings.Add("Checked", this, "AutosizeIcons", false, DataSourceUpdateMode.OnPropertyChanged);
         chkIsBehindCurrentSplit.DataBindings.Add("Checked", this, "IsBehindCurrentSplit", false, DataSourceUpdateMode.OnPropertyChanged);
         chkIsBehindHighlightSplit.DataBindings.Add("Checked", this, "IsBehindHighlightSplit", false, DataSourceUpdateMode.OnPropertyChanged);
         chkThinSeparators.DataBindings.Add("Checked", this, "ShowThinSeparators", false, DataSourceUpdateMode.OnPropertyChanged);
@@ -195,7 +198,8 @@ public partial class SplitsSettings : UserControl
 
     private void chkDisplayIcons_CheckedChanged(object sender, EventArgs e)
     {
-        trkIconSize.Enabled = label5.Enabled = chkIconShadows.Enabled = lblGrayscaleIcons.Enabled = chkIsBehindCurrentSplit.Enabled = chkIsBehindHighlightSplit.Enabled = chkDisplayIcons.Checked;
+        chkIconShadows.Enabled = lblGrayscaleIcons.Enabled = chkIsBehindCurrentSplit.Enabled = chkIsBehindHighlightSplit.Enabled = chkAutosizeIcons.Enabled = chkDisplayIcons.Checked;
+        label5.Enabled = trkIconSize.Enabled = chkDisplayIcons.Checked && !chkAutosizeIcons.Checked;
     }
 
     private void chkOverrideTimesColor_CheckedChanged(object sender, EventArgs e)
@@ -398,6 +402,7 @@ public partial class SplitsSettings : UserControl
         LockLastSplit = SettingsHelper.ParseBool(element["LockLastSplit"], false);
         IconSize = SettingsHelper.ParseFloat(element["IconSize"], 24f);
         IconShadows = SettingsHelper.ParseBool(element["IconShadows"], true);
+        AutosizeIcons = SettingsHelper.ParseBool(element["AutosizeIcons"], false);
         IsBehindCurrentSplit = SettingsHelper.ParseBool(element["IsBehindCurrentSplit"], false);
         IsBehindHighlightSplit = SettingsHelper.ParseBool(element["IsBehindHighlightSplit"], false);
 
@@ -487,6 +492,7 @@ public partial class SplitsSettings : UserControl
         SettingsHelper.CreateSetting(document, parent, "LockLastSplit", LockLastSplit) ^
         SettingsHelper.CreateSetting(document, parent, "IconSize", IconSize) ^
         SettingsHelper.CreateSetting(document, parent, "IconShadows", IconShadows) ^
+        SettingsHelper.CreateSetting(document, parent, "AutosizeIcons", AutosizeIcons) ^
         SettingsHelper.CreateSetting(document, parent, "IsBehindCurrentSplit", IsBehindCurrentSplit) ^
         SettingsHelper.CreateSetting(document, parent, "IsBehindHighlightSplit", IsBehindHighlightSplit) ^
         SettingsHelper.CreateSetting(document, parent, "SplitHeight", SplitHeight) ^
@@ -645,5 +651,10 @@ public partial class SplitsSettings : UserControl
     private void trkIconSize_ValueChanged(object sender, EventArgs e)
     {
         label5.Text = $"{T("Size:")} {trkIconSize.Value}";
+    }
+
+    private void chkAutosizeIcons_CheckedChanged(object sender, EventArgs e)
+    {
+        label5.Enabled = trkIconSize.Enabled = chkDisplayIcons.Checked && !chkAutosizeIcons.Checked;
     }
 }
